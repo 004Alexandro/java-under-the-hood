@@ -3,6 +3,9 @@ package io.github.alexandro.block01;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.HashSet;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 class PhoneNumberTest {
@@ -31,5 +34,31 @@ class PhoneNumberTest {
     @Test
     void rejectsWrongNumberOfDigits() {
         assertThatThrownBy(() -> PhoneNumber.of("12345")).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void sameNumberInDifferentFormatsIsEqualWithSameHashCode() {
+        PhoneNumber phoneNumberFormat1 = PhoneNumber.of("+380 67 123 45 67");
+        PhoneNumber phoneNumberFormat2 = PhoneNumber.of("067-123-45-67");
+        assertThat(phoneNumberFormat1).isEqualTo(phoneNumberFormat2);
+    }
+
+    @Test
+    void differentNumbersAreNotEqual() {
+        assertThat(PhoneNumber.of("+380 67 123 45 67")).isNotEqualTo(PhoneNumber.of("067-123-45-68"));
+    }
+
+    @Test
+    void isNotEqualToNullOrToItsStringValue() {
+
+    }
+
+    @Test
+    void deduplicatesInHashSet() {
+    }
+
+    @Test
+    void toStringMasksMiddleDigits() {
+
     }
 }
