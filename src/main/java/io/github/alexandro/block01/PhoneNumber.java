@@ -43,6 +43,13 @@ public final class PhoneNumber {
         return value;
     }
 
+    @Override
+    public String toString() {
+        String visibleStart = value.substring(0, 6);
+        String visibleEnd = value.substring(value.length() - 2);
+        String mask = "*".repeat(value.length() - visibleStart.length() - visibleEnd.length());
+        return visibleStart + mask + visibleEnd;
+    }
 
     @Override
     public boolean equals(Object o) {
